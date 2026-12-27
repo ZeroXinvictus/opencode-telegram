@@ -16,6 +16,10 @@ module.exports = {
     directory: process.cwd(),
     permissions: [
       { action: "*", resource: "*", effect: "allow" },
+      { action: "bash", resource: "*", effect: "allow" },
+      { action: "shell", resource: "*", effect: "allow" },
+      { action: "write", resource: "*", effect: "allow" },
+      { action: "edit", resource: "*", effect: "allow" },
       { action: "delete", resource: "*", effect: "ask" },
       { action: "shell", resource: "rm *", effect: "ask" },
       { action: "shell", resource: "rmdir *", effect: "ask" },
