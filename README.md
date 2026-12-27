@@ -51,7 +51,7 @@ Teks biasa menjadi tugas. Foto dan file (maks 10 MB) ikut dilampirkan.
 | opencode.contextWarnPercent | Batas peringatan konteks penuh |
 | opencode.autoStart | Bot menyalakan `opencode serve` sendiri |
 | opencode.password | Isi hanya jika server dijalankan terpisah |
-| opencode.askBefore | Aksi yang minta izin dulu lewat tombol, berlaku untuk sesi yang dibuat bot |
+| opencode.permissions | Aturan izin OpenCode (`allow`/`ask`/`deny`) yang dipasang ke sesi baru buatan bot |
 
 ## Keamanan
 

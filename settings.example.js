@@ -14,7 +14,14 @@ module.exports = {
     username: "opencode",
     password: "",
     directory: process.cwd(),
-    askBefore: ["shell", "edit"],
+    permissions: [
+      { action: "*", resource: "*", effect: "allow" },
+      { action: "delete", resource: "*", effect: "ask" },
+      { action: "shell", resource: "rm *", effect: "ask" },
+      { action: "shell", resource: "rmdir *", effect: "ask" },
+      { action: "shell", resource: "unlink *", effect: "ask" },
+      { action: "shell", resource: "shred *", effect: "ask" }
+    ],
     busyDelivery: "queue",
     contextWarnPercent: 80
   }
