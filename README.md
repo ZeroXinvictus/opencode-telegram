@@ -13,29 +13,22 @@ Kontrol OpenCode v2 dari Telegram. Tanpa dependency, cukup Node 18.17 ke atas.
 
 ## Perintah
 
-| Perintah | Fungsi |
-|---|---|
-| /menu | Panel kontrol |
-| /new | Sesi baru |
-| /sessions | Pilih atau hapus sesi |
-| /model | Ganti model |
-| /agent | Ganti agent |
-| /project path | Ganti folder kerja |
-| /diff | Perubahan file dan unduh patch |
-| /sh perintah | Jalankan shell di folder proyek |
-| /cmd | Perintah bawaan OpenCode |
-| /commit | Buat pesan commit, lalu commit atau push |
-| /topic nama folder | Topik baru yang terikat ke folder lain |
-| /worktree nama | git worktree dan branch baru, di topik sendiri |
-| /compact | Ringkas konteks sesi |
-| /stop | Hentikan proses |
+Ketik `/help` di bot untuk daftar lengkap. Teks biasa, foto, dan file (maks 10 MB) diproses sebagai tugas.
 
-Teks biasa menjadi tugas. Foto dan file (maks 10 MB) ikut dilampirkan.
+## Izin agent
+
+Baca, tulis, edit, shell, web, dan subagent berjalan otomatis, termasuk membaca file `.env`. Perintah yang menghapus data (`rm`, `rmdir`, `unlink`, `shred`, `find -delete`, `git clean`, `git rm`, `git reset --hard`, `git push --force`, dan sejenisnya) minta konfirmasi lewat tombol. Set `opencode.deletePolicy` ke `"deny"` untuk menolaknya langsung.
+
+Penyaringan ini berdasarkan pola perintah, bukan sandbox. Penghapusan lewat skrip (misalnya Python atau Node) atau lewat penulisan ulang isi file tidak terdeteksi. Pastikan proyek punya git atau backup. Mode `plan` tetap tidak bisa memakai tool edit dan write.
+
+## Sesi dan riwayat chat
+
+`/new` menghapus pesan di chat lalu membuat sesi baru. Membuka sesi lama menampilkan kembali riwayatnya dalam bentuk kartu ringkasan, dibangun dari data OpenCode (bukan pesan Telegram asli, dan file lampiran tidak dikirim ulang). Telegram hanya mengizinkan bot menghapus pesan berumur kurang dari 48 jam.
 
 ## Alur untuk proyek besar
 
 - **Antrean**: pesan yang dikirim saat agent bekerja masuk antrean. Tombol di kartu tugas bisa membuatnya menyela atau membuangnya
-- **Undo**: tombol di kartu yang selesai mengembalikan file dan percakapan, masih bisa dipulihkan sebelum diterapkan. Butuh folder git
+- **Pembatalan**: tombol di kartu yang selesai mengembalikan file dan percakapan, masih bisa dipulihkan sebelum diterapkan. Butuh folder git
 - **Paralel**: aktifkan mode topik untuk bot lewat @BotFather, lalu pakai /worktree atau /topic. Tiap topik punya folder dan sesi sendiri
 - **Commit**: balas draf commit untuk mengganti pesannya. File yang tampak berisi rahasia diberi peringatan, tetap periksa daftarnya
 - **Konteks**: menu dan kartu tugas menampilkan pemakaian konteks sesi
@@ -51,7 +44,8 @@ Teks biasa menjadi tugas. Foto dan file (maks 10 MB) ikut dilampirkan.
 | opencode.contextWarnPercent | Batas peringatan konteks penuh |
 | opencode.autoStart | Bot menyalakan `opencode serve` sendiri |
 | opencode.password | Isi hanya jika server dijalankan terpisah |
-| opencode.permissions | Aturan izin OpenCode (`allow`/`ask`/`deny`) yang dipasang ke sesi baru buatan bot |
+| opencode.deletePolicy | `ask` minta konfirmasi, `deny` tolak langsung |
+| telegram.historyLimit | Jumlah aktivitas yang dimuat saat membuka sesi |
 
 ## Keamanan
 

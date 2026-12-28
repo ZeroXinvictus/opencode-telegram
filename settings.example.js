@@ -5,6 +5,7 @@ module.exports = {
     allowedIds: [],
     editIntervalMs: 1500,
     liveMode: "draft",
+    historyLimit: 8,
     notifyAfterSeconds: 20
   },
   opencode: {
@@ -14,18 +15,7 @@ module.exports = {
     username: "opencode",
     password: "",
     directory: process.cwd(),
-    permissions: [
-      { action: "*", resource: "*", effect: "allow" },
-      { action: "bash", resource: "*", effect: "allow" },
-      { action: "shell", resource: "*", effect: "allow" },
-      { action: "write", resource: "*", effect: "allow" },
-      { action: "edit", resource: "*", effect: "allow" },
-      { action: "delete", resource: "*", effect: "ask" },
-      { action: "shell", resource: "rm *", effect: "ask" },
-      { action: "shell", resource: "rmdir *", effect: "ask" },
-      { action: "shell", resource: "unlink *", effect: "ask" },
-      { action: "shell", resource: "shred *", effect: "ask" }
-    ],
+    deletePolicy: "ask",
     busyDelivery: "queue",
     contextWarnPercent: 80
   }
