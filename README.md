@@ -13,7 +13,7 @@ Kontrol OpenCode v2 dari Telegram. Tanpa dependency, cukup Node 18.17 ke atas.
 
 ## Perintah
 
-Ketik `/help` di bot untuk daftar lengkap. Teks biasa, foto, dan file (maks 10 MB) diproses sebagai tugas.
+Ketik `/help` di bot untuk daftar lengkap. Teks biasa, foto, dan file (maks `telegram.maxFileMB`, bawaannya 10 MB) diproses sebagai tugas.
 
 ## Izin agent
 
@@ -40,6 +40,7 @@ Penyaringan ini berdasarkan pola perintah, bukan sandbox. Penghapusan lewat skri
 | telegram.liveMode | `draft` memakai animasi thinking asli Telegram dengan tombol stop bawaan, hasilnya jadi satu pesan. `edit` memakai satu pesan yang terus diedit. Grup selalu memakai `edit` |
 | telegram.editIntervalMs | Jeda minimum antar edit pesan |
 | telegram.notifyAfterSeconds | Tugas selama ini atau lebih dikirimi notifikasi selesai, 0 untuk mematikan |
+| telegram.maxFileMB | Batas ukuran file yang dikirim ke bot dalam MB. Bot API cloud Telegram membatasi unduhan `getFile` ke 20 MB; lebih dari itu butuh server Bot API lokal |
 | opencode.busyDelivery | `queue` mengantre, `steer` langsung menyela |
 | opencode.contextWarnPercent | Batas peringatan konteks penuh |
 | opencode.autoStart | Bot menyalakan `opencode serve` sendiri |

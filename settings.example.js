@@ -6,6 +6,7 @@ module.exports = {
     editIntervalMs: 1500,
     liveMode: "draft",
     historyLimit: 8,
+    maxFileMB: 100,
     notifyAfterSeconds: 20
   },
   opencode: {
