@@ -4,6 +4,7 @@ const opencode = require("./lib/opencode")
 const runs = require("./lib/runs")
 const asks = require("./lib/asks")
 const bot = require("./lib/bot")
+const duel = require("./lib/duel")
 
 async function onEvent({ type, data }) {
   if (type === "session.created" && data.parentID) asks.parents.set(data.sessionID, data.parentID)
@@ -13,7 +14,7 @@ async function onEvent({ type, data }) {
   else if (type === "form.replied") await asks.formDone(data.id, "Sudah dijawab")
   else if (type === "form.cancelled") await asks.formDone(data.id, "Pertanyaan dibatalkan")
   else if (type === "session.shell.ended") await bot.shellDone(data)
-  else if (type.startsWith("session.")) await runs.handle(type, data)
+  else if (type.startsWith("session.") && !duel.handle(type, data)) await runs.handle(type, data)
 }
 
 async function poll() {
@@ -37,7 +38,10 @@ async function main() {
   await opencode.start()
   const me = await telegram.call("getMe")
   await telegram.call("setMyCommands", { commands: bot.menu.map(([command, description]) => ({ command, description })) })
-  opencode.events(onEvent, runs.recover)
+  opencode.events(onEvent, async () => {
+    await runs.recover()
+    await duel.recover()
+  })
   console.log(`@${me.username} aktif, OpenCode di ${settings.opencode.baseUrl}`)
   if (!settings.telegram.allowedIds.length) console.log("allowedIds masih kosong, kirim pesan ke bot untuk melihat ID kamu")
   await poll()

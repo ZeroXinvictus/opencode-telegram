@@ -1,13 +1,14 @@
 module.exports = {
   telegram: {
     token: "ISI_TOKEN_BOT",
-    baseUrl: "https://api.telegram.org",
+    baseUrl: "http://127.0.0.1:8081",
     allowedIds: [],
     editIntervalMs: 1500,
     liveMode: "draft",
     historyLimit: 8,
-    maxFileMB: 100,
-    notifyAfterSeconds: 20
+    notifyAfterSeconds: 20,
+    localApi: true,
+    maxFileMb: 1000
   },
   opencode: {
     autoStart: true,
@@ -18,6 +19,8 @@ module.exports = {
     directory: process.cwd(),
     deletePolicy: "ask",
     busyDelivery: "queue",
-    contextWarnPercent: 80
+    contextWarnPercent: 80,
+    testCommand: "",
+    testTimeoutSeconds: 600
   }
 }

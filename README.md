@@ -13,7 +13,27 @@ Kontrol OpenCode v2 dari Telegram. Tanpa dependency, cukup Node 18.17 ke atas.
 
 ## Perintah
 
-Ketik `/help` di bot untuk daftar lengkap. Teks biasa, foto, dan file (maks `telegram.maxFileMB`, bawaannya 10 MB) diproses sebagai tugas.
+Ketik `/help` di bot untuk daftar lengkap. Teks biasa, foto, video, audio, dan file (maks 20 MB, atau lebih dengan Local Bot API Server) diproses sebagai tugas. File disimpan di folder sementara dan agent diberi tahu lokasinya.
+
+## Kirim file dari agent
+
+Minta saja, misalnya "kirim hasil zip-nya". Agent menyalin file ke folder outbox sesi, lalu bot mengirimnya sebagai foto, video, audio, atau dokumen (maks 50 MB, atau sampai `maxFileMb` dengan Local Bot API Server). `/get path` mengirim file proyek tanpa lewat agent. Fitur ini butuh server OpenCode dan bot di mesin yang sama.
+
+## File besar sampai 1 GB
+
+Server resmi Telegram membatasi bot pada 50 MB kirim dan 20 MB terima. Untuk file besar, jalankan [Local Bot API Server](https://github.com/tdlib/telegram-bot-api) di mesin yang sama dengan bot.
+
+1. Ambil `api_id` dan `api_hash` di https://my.telegram.org
+2. Build server mengikuti https://tdlib.github.io/telegram-bot-api/build.html
+3. Keluarkan bot dari server resmi, sekali saja: buka `https://api.telegram.org/bot<token>/logOut`
+4. Jalankan `telegram-bot-api --api-id=ID --api-hash=HASH --local`
+5. Di `settings.js` set `baseUrl: "http://127.0.0.1:8081"` dan `localApi: true`
+
+## Fitur lanjutan
+
+- **Mesin waktu** (`/timeline`): kembali ke titik sebelum tugas tertentu, atau bercabang dari sana
+- **Adu model** (`/duel tugas`): dua model mengerjakan tugas yang sama di git worktree terpisah, lalu pilih hasilnya. Butuh repo bersih, dan salinannya tidak memuat `node_modules`
+- **Penjaga tes** (`/guard npm test`): tes berjalan otomatis setelah perubahan, dengan tombol Perbaiki jika gagal
 
 ## Izin agent
 
@@ -23,7 +43,7 @@ Penyaringan ini berdasarkan pola perintah, bukan sandbox. Penghapusan lewat skri
 
 ## Sesi dan riwayat chat
 
-`/new` menghapus pesan di chat lalu membuat sesi baru. Membuka sesi lama menampilkan kembali riwayatnya dalam bentuk kartu ringkasan, dibangun dari data OpenCode (bukan pesan Telegram asli, dan file lampiran tidak dikirim ulang). Telegram hanya mengizinkan bot menghapus pesan berumur kurang dari 48 jam.
+`/new` menghapus pesan di chat lalu membuat sesi baru. Membuka sesi lama menampilkan kembali riwayatnya dalam bentuk kartu ringkasan, dibangun dari data OpenCode (bukan pesan Telegram asli, file dari agent dikirim ulang, lampiran milik sendiri tidak). Telegram hanya mengizinkan bot menghapus pesan berumur kurang dari 48 jam.
 
 ## Alur untuk proyek besar
 
@@ -40,11 +60,14 @@ Penyaringan ini berdasarkan pola perintah, bukan sandbox. Penghapusan lewat skri
 | telegram.liveMode | `draft` memakai animasi thinking asli Telegram dengan tombol stop bawaan, hasilnya jadi satu pesan. `edit` memakai satu pesan yang terus diedit. Grup selalu memakai `edit` |
 | telegram.editIntervalMs | Jeda minimum antar edit pesan |
 | telegram.notifyAfterSeconds | Tugas selama ini atau lebih dikirimi notifikasi selesai, 0 untuk mematikan |
-| telegram.maxFileMB | Batas ukuran file yang dikirim ke bot dalam MB. Bot API cloud Telegram membatasi unduhan `getFile` ke 20 MB; lebih dari itu butuh server Bot API lokal |
 | opencode.busyDelivery | `queue` mengantre, `steer` langsung menyela |
 | opencode.contextWarnPercent | Batas peringatan konteks penuh |
 | opencode.autoStart | Bot menyalakan `opencode serve` sendiri |
 | opencode.password | Isi hanya jika server dijalankan terpisah |
+| telegram.localApi | `true` jika memakai Local Bot API Server di mesin yang sama |
+| telegram.maxFileMb | Batas ukuran file saat `localApi` aktif, maksimal 2000 |
+| opencode.testCommand | Perintah penjaga tes bawaan |
+| opencode.testTimeoutSeconds | Batas waktu tes |
 | opencode.deletePolicy | `ask` minta konfirmasi, `deny` tolak langsung |
 | telegram.historyLimit | Jumlah aktivitas yang dimuat saat membuka sesi |
 
